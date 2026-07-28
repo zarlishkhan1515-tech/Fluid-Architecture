@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DecodeLabs Project 2 - Responsive Web Layout & Architecture Showcase. Fluid Grid, Flexbox, & Mobile-First Strategy.">
+    <title>DecodeLabs | Project 2 - Responsive Web Layout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Viewport & Breakpoint Live Monitor Bar -->
+    <div class="breakpoint-monitor" id="js-monitor">
+        <span class="monitor-label">Viewport:</span>
+        <span class="monitor-value" id="js-viewport-width">--- px</span>
+        <span class="monitor-divider">|</span>
+        <span class="monitor-label">Active Breakpoint:</span>
+        <span class="monitor-badge" id="js-active-breakpoint">Mobile Core (&lt;480px)</span>
+    </div>
+
+    <!-- Main Page Container (CSS Grid Macro Structure) -->
+    <div class="page-grid">
+
+        <!-- HEADER UNIT (Macro Element) -->
+        <header class="header-unit">
+            <div class="header-brand">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">
+                    <span class="brand-title">DecodeLabs</span>
+                    <span class="brand-subtitle">Project 2: Fluid Architecture</span>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Trigger (Minimum 44px touch target) -->
+            <button class="hamburger-btn js-nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" id="js-hamburger">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <!-- Navigation Unit (Flexbox Micro Structure) -->
+            <nav class="nav-container js-nav-menu" id="js-nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#overview" class="nav-link active">Overview</a></li>
+                    <li class="nav-item"><a href="#grid-flex" class="nav-link">Grid + Flexbox</a></li>
+                    <li class="nav-item"><a href="#fluidity" class="nav-link">Fluidity &amp; Clamp</a></li>
+                    <li class="nav-item"><a href="#container-queries" class="nav-link">Container Queries</a></li>
+                    <li class="nav-item nav-cta"><a href="#checklist" class="btn btn-primary">Checklist</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- SIDEBAR (Macro Element) -->
+        <aside class="sidebar-unit">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">⚡ Adaptability Phase</h3>
+                <p class="sidebar-desc">"Content is like water. You put water into a cup, it becomes the cup. You put water into a bottle, it becomes the bottle."</p>
+                <div class="stat-box">
+                    <span class="stat-number">62.73%</span>
+                    <span class="stat-label">Mobile Web Traffic</span>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4 class="widget-title">📐 Active Breakpoints</h4>
+                <ul class="breakpoint-list">
+                    <li class="bp-item active-bp" id="bp-mobile">
+                        <span class="bp-name">Base Mobile</span>
+                        <span class="bp-range">0px - 479px</span>
+                    </li>
+                    <li class="bp-item" id="bp-tablet">
+                        <span class="bp-name">Tablet</span>
+                        <span class="bp-range">480px - 767px</span>
+                    </li>
+                    <li class="bp-item" id="bp-desktop">
+                        <span class="bp-name">Desktop</span>
+                        <span class="bp-range">768px - 1023px</span>
+                    </li>
+                    <li class="bp-item" id="bp-wide">
+                        <span class="bp-name">Wide Screen</span>
+                        <span class="bp-range">1024px+</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-info">
+                <h4>♿ Accessibility &amp; Touch</h4>
+                <p>All interactive elements maintain a minimum target size of <strong>44px × 44px</strong> for thumb friendliness.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN BODY (Macro Element) -->
+        <main class="main-body-unit">
+            
+            <!-- Hero Section -->
+            <section class="hero-section" id="overview">
+                <div class="badge-pill">Project 2 • Responsive Web Layout</div>
+                <h1 class="hero-title">Building Responsive Architectures from the Content Out</h1>
+                <p class="hero-lead">Mastering fluid layout logic, media queries, CSS Grid for macro-structures, and Flexbox for micro-components.</p>
+            </section>
+
+            <!-- Section 1: Macro Grid vs Micro Flexbox (Matching Page 12 Blueprint: IMAGE - TEXT - BUTTON) -->
+            <section class="content-block" id="grid-flex">
+                <h2 class="section-title">Architectural Harmony: Grid + Flexbox</h2>
+                <p class="section-subtitle">CSS Grid structures the house; Flexbox arranges the furniture within components.</p>
+
+                <!-- Flexbox Cards Layout -->
+                <div class="cards-flex-container">
+                    
+                    <article class="feature-card">
+                        <div class="card-image-box">
+                            <img src="assets/grid_layout.jpg" alt="CSS Grid Macro Layout Blueprint" class="card-img" loading="lazy">
+                        </div>
+                        <div class="card-badge">GRID (The House)</div>
+                        <h3 class="card-title">Macro Layout</h3>
+                        <p class="card-text">CSS Grid handles 2D spatial arrangement, organizing page regions like Header, Sidebar, Main Content, and Footer into fluid columns.</p>
+                        <button class="btn btn-secondary" type="button">Explore Grid</button>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="card-image-box">
+                            <img src="assets/flexbox.jpg" alt="Flexbox Micro Layout Components" class="card-img" loading="lazy">
+                        </div>
+                        <div class="card-badge">FLEXBOX (The Furniture)</div>
+                        <h3 class="card-title">Micro Components</h3>
+                        <p class="card-text">Flexbox manages 1D component alignment, effortlessly arranging items inside cards, navigation links, and button groups.</p>
+                        <button class="btn btn-secondary" type="button">Explore Flexbox</button>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="card-image-box fluid-visual-box">
+                            <div class="fluid-icon">🌊</div>
+                            <span class="fluid-tag">font-size: clamp()</span>
+                        </div>
+                        <div class="card-badge">FLUID TYPO</div>
+                        <h3 class="card-title">Clamp Scaling</h3>
+                        <p class="card-text">Using <code>clamp(1rem, 2.5vw, 2rem)</code> allows typography to scale seamlessly across all viewport dimensions without abrupt visual breaks.</p>
+                        <button class="btn btn-secondary" type="button">Test Scale</button>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Section 2: Fluidity Showcase & Typography -->
+            <section class="content-block" id="fluidity">
+                <h2 class="section-title">Fluid Typography with <code>clamp()</code></h2>
+                <div class="fluid-demo-box">
+                    <span class="fluid-code-snippet">font-size: clamp(1.2rem, 3vw, 2.5rem);</span>
+                    <h3 class="fluid-scaling-text">Resize window to see me smoothly scale!</h3>
+                    <div class="fluid-params">
+                        <div class="param-card">
+                            <span class="param-label">Min Size</span>
+                            <span class="param-val">1.2rem (19.2px)</span>
+                        </div>
+                        <div class="param-card">
+                            <span class="param-label">Ideal Fluid Rate</span>
+                            <span class="param-val">3vw</span>
+                        </div>
+                        <div class="param-card">
+                            <span class="param-label">Max Size</span>
+                            <span class="param-val">2.5rem (40px)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Container Queries Feature Showcase -->
+            <section class="content-block" id="container-queries">
+                <h2 class="section-title">Beyond Viewports: Container Queries</h2>
+                <p class="section-subtitle">Coding for the container, not just device screen sizes.</p>
+                
+                <div class="cq-wrapper">
+                    <div class="cq-card">
+                        <div class="cq-card-image">🖼️</div>
+                        <div class="cq-card-body">
+                            <h4 class="cq-card-title">Adaptive Container Card</h4>
+                            <p class="cq-card-desc">This element uses <code>@container card-container (min-width: 420px)</code> to switch from stacked column to side-by-side row based on container width.</p>
+                            <button class="btn btn-primary btn-sm" type="button">Container Action</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Implementation Checklist -->
+            <section class="content-block" id="checklist">
+                <h2 class="section-title">Project 2 Verification Checklist</h2>
+                <div class="checklist-grid">
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Meta Viewport Tag</strong>
+                            <span><code>width=device-width, initial-scale=1</code></span>
+                        </div>
+                    </div>
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Mobile-First Base CSS</strong>
+                            <span>Styles scale upwards from 320px screen minimums</span>
+                        </div>
+                    </div>
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Macro Grid &amp; Micro Flexbox</strong>
+                            <span>Structured two-dimensional grid with flex sub-components</span>
+                        </div>
+                    </div>
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Fluid Units</strong>
+                            <span>Percentage, REM, VW, and CSS <code>clamp()</code></span>
+                        </div>
+                    </div>
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Hamburger / Drawer Navigation</strong>
+                            <span>Smooth mobile navigation with accessible 44px targets</span>
+                        </div>
+                    </div>
+                    <div class="check-item verified">
+                        <span class="check-icon">✓</span>
+                        <div class="check-content">
+                            <strong>Accessibility &amp; WCAG</strong>
+                            <span>User-controlled zoom up to 500% supported</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER SECTION (Macro Element) -->
+        <footer class="footer-unit">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span>DecodeLabs Industrial Training Kit</span>
+                    <p>Batch: 2026 | Powered by DecodeLabs</p>
+                </div>
+                <div class="footer-contacts">
+                    <span>📞 +91 89330 06408</span>
+                    <span>✉️ decodelabs.tech@gmail.com</span>
+                    <span>🌐 www.decodelabs.tech</span>
+                    <span>📍 Greater Lucknow, India</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DecodeLabs. All rights reserved. Project 2 Milestone Verified.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
